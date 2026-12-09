@@ -14,8 +14,8 @@
 ```mermaid
 flowchart TB
   subgraph SSOT["单一源码中心 (PixelRunner/src)"]
-    HOST["src/host/*<br/>PS 桥接 / 多云端与 ComfyUI 客户端 / 授权校验 / 文件 IO"]
-    SHARED["src/shared/*<br/>纯逻辑契约 (授权加解密 / 渠道协议 / ComfyUI 图解析 / 校色数学 / i18n)"]
+    HOST["src/host/*<br/>PS 桥接 / 多云端与 ComfyUI 客户端 / 文件 IO"]
+    SHARED["src/shared/*<br/>纯逻辑契约 (渠道协议 / ComfyUI 图解析 / 校色数学 / i18n)"]
     CORE["src/webview-core-entry.js<br/>核心算法与工作台调度 (可独立发布混淆)"]
     APP["src/webview-entry.js<br/>UI 外壳 / 状态机 / 资产与设置模块"]
   end
@@ -53,7 +53,7 @@ flowchart TB
 
 1. **`dist/host.bundle.js`**（UXP Host 域）：
    - 入口：[`src/host-entry.js`](../PixelRunner/src/host-entry.js)（或混合网络版 [`src/host-network-panel-entry.js`](../PixelRunner/src/host-network-panel-entry.js)）。
-   - 负责所有特权操作：Photoshop `batchPlay` / `imaging` API、本地文件系统读写、所有云端/本地 HTTP 与 WebSocket 通信、Host 侧授权强校验、存储读写。
+   - 负责所有特权操作：Photoshop `batchPlay` / `imaging` API、本地文件系统读写、所有云端/本地 HTTP 与 WebSocket 通信、存储读写。
 2. **`dist/core.bundle.js`**（WebView 域 — 核心产品层，先加载）：
    - 入口：[`src/webview-core-entry.js`](../PixelRunner/src/webview-core-entry.js)。
    - 包含核心算法与差异化业务逻辑：实时辉光（WebGL + CPU）、对齐校色（WebGL 对齐与预览）、空间特效、镜头与后期（Canvas/WebGL）、不规则选区蒙版引擎、比例偏移修正、AI 工作台编排器 [`workspace.js`](../PixelRunner/src/webview/workspace.js)、AI 提示词优化 [`ai-optimize.js`](../PixelRunner/src/webview/ai-optimize.js)。
@@ -73,18 +73,12 @@ sequenceDiagram
   autonumber
   participant UI as WebView (runtime.js / workspace.js)
   participant Bridge as Host Router (host/main.js)
-  participant Auth as License Enforcer (license-enforcement.js)
   participant PSQ as PS 优先级串行队列 (PHOTOSHOP_BRIDGE_PRIORITY)
   participant Net as Native Network Helper (独立子进程)
   participant PS as Photoshop UXP API (imaging / batchPlay)
 
   UI->>Bridge: postMessage({ id, method, args })
-  Bridge->>Auth: assertBridgeRequest(message)
-  alt 未授权访问付费能力
-    Auth-->>Bridge: throw LicenseFeatureError
-    Bridge-->>UI: { id, error: LICENSE_REQUIRED }
-  else 校验通过
-    alt 云端 / ComfyUI 请求 (runninghub.* / thirdParty.* / comfyui.*)
+  alt 云端 / ComfyUI 请求 (runninghub.* / thirdParty.* / comfyui.*)
       Bridge->>Net: globalThis.fetch / WebSocket (IPC 管道)
       Net-->>Bridge: HTTP / WS 响应
     else Photoshop 文档操作 (photoshop.*)
@@ -94,8 +88,7 @@ sequenceDiagram
       PS-->>PSQ: 图层/像素结果
       PSQ-->>Bridge: 释放队列并调度下一任务
     end
-    Bridge-->>UI: postMessage({ id, result })
-  end
+  Bridge-->>UI: postMessage({ id, result })
 ```
 
 **Host 层的 4 个关键工程护栏**：
@@ -208,32 +201,28 @@ flowchart LR
 - **单次抽卡（`×1 ~ ×4`）**：一次性按当前表单快照派生多条独立任务（ComfyUI 自动变体种子），统一汇总至融合任务卡片与 [`result-gallery.js`](../PixelRunner/src/webview/result-gallery.js) 对比画廊。
 - **自动回贴退避重试**：若返图时 Photoshop 正处于模态工具/弹窗阻塞状态，识别为可重试阻塞错误（`isAutoPlacementBlockedError`）并按退避策略自动重试，同时允许用户手动暂停/恢复或一键重贴。
 
-#### 4. Photoshop 本地后期工具箱（免费层 vs 离线授权层）
+#### 4. Photoshop 本地后期工具箱
 
-| 分类 | 功能模块 | 计算位置 | 授权要求 |
+| 分类 | 功能模块 | 计算位置 | 使用要求 |
 | :--- | :--- | :--- | :---: |
-| **高级实时特效面板** | 实时辉光（Glow Lab）、空间特效（热浪/气流/刀光）、镜头与后期（胶片/CRT/像素/风切/破碎）、对齐与校色（Blend Match） | WebView（WebGL2/WebGL + Canvas/CPU 降级实时预览，确认后回写 PS 图层；Blend Match 结合 Host 统计采样） | **本机离线授权** |
+| **高级实时特效面板** | 实时辉光（Glow Lab）、空间特效（热浪/气流/刀光）、镜头与后期（胶片/CRT/像素/风切/破碎）、对齐与校色（Blend Match） | WebView（WebGL2/WebGL + Canvas/CPU 降级实时预览，确认后回写 PS 图层；Blend Match 结合 Host 统计采样） | 内置 |
 | **免费独立工具** | 社交平台切图（[`image-splitter.js`](../PixelRunner/src/webview/image-splitter.js)） | WebView 切片计算 + Host 目录句柄批量写盘 | 免费 |
 | **免费图层辅助（9 项）** | 瑕疵/明暗观察、饱和度观察、偏色观察、溢出观察（支持再次点击显隐切换）、中性灰、双曲线 D&B、高低频（高斯/中间值/表面模糊）、细节迁移、局部高反差锐化 | Host `batchPlay`（[`tool-actions.js`](../PixelRunner/src/host/photoshop/tool-actions.js)） | 免费 |
 | **免费滤镜与合并（6 项）** | 高斯模糊、锐化、高反差保留、内容识别填充、选择并遮住、盖印图层 | Host `batchPlay` / 系统滤镜对话框 | 免费 |
 
-#### 5. 离线密码学授权体系（无硬件指纹、无联网校验）
+#### 5. 授权体系（已按 GPL-3.0 移除）
 
-授权核心位于 [`src/shared/license-core.js`](../PixelRunner/src/shared/license-core.js) 与 [`src/host/license-enforcement.js`](../PixelRunner/src/host/license-enforcement.js)：
-
-- **隐私友好身份**：首次运行使用 `crypto.getRandomValues` 生成 32 字节随机 `installationId`，经 `SHA-512 (tweetnacl)` + Crockford Base32 派生出可读设备代码 `PR2-XXXX-XXXX-XXXX-XXXX-XXXX`，**不采集任何硬件序列号或机器指纹**。
-- **Ed25519 非对称离线签名**：激活码前缀 `PRL2`，内含 JSON 载荷（含 `productId`、`deviceCodeHash`、`features` / `entitlement: "product-perpetual"`、`keyId`）与 Ed25519 签名；客户端内置公钥集验证，统一授权策略（一码解锁全部付费工具，兼容历史退役特性字段）。
-- **纵深防御**：UI 按钮状态仅作交互提示，真正的门禁在 Host `handleBridgeRequest` 入口由 `hostLicenseEnforcer.assertBridgeRequest(message)` 强制拦截所有受保护的捕获、分析与回贴方法；桌面版还将授权存储纳入加密用户数据并禁止回退到明文浏览器存储。
+本分支基于 GNU GPL-3.0 移除原项目的离线授权/激活体系：不再有设备码、激活码、Ed25519 公钥验签与 Host 侧门禁，全部功能开箱即用。移除范围包括 `src/shared/license-*.js`、`src/host/license-enforcement.js`、`src/webview/license.js`、`src/license-issuer-*.js`、`scripts/*license*.mjs`、`docs/OFFLINE_LICENSE.md`，以及设置页「授权与设备」面板、授权弹窗与工具卡锁定徽标。存储层保留为通用实现（`src/host/host-storage.js` 与 `src/shared/storage-contract.js`），桌面版仍将其纳入加密用户数据并禁止回退到明文浏览器存储。
 
 #### 6. 资产持久化、资料包与跨版本迁移
 
 - **启动容灾恢复**（[`src/webview/main.js#L46-L84`](../PixelRunner/src/webview/main.js#L46-L84)）：每次写盘同步维护脱敏快照 `WORKSPACE_BACKUP`（自动剔除 API Key/Token/WSS URL）；若主数据区为空但存在备份则自动恢复，全新安装则自动注入内置基础资料包。
-- **桌面版自动无损迁移原版资料**（[`PixelRunner_Desktop/src/host/persistent-storage.js`](../PixelRunner_Desktop/src/host/persistent-storage.js)）：首次启动通过原生 LevelDB/Snappy 只读解析器（`native/legacy-storage.cpp`）读取原版 `com.tsune.pixelrunner` 的 UXP 存储，按“桌面版修改优先、API 档案按密钥+区域去重、不复制原版授权身份（仅在当前未激活且原版有效时继承）”的规则安全合并，并保留 `.bak` 损坏自动回滚机制。
+- **桌面版自动无损迁移原版资料**（[`PixelRunner_Desktop/src/host/persistent-storage.js`](../PixelRunner_Desktop/src/host/persistent-storage.js)）：首次启动通过原生 LevelDB/Snappy 只读解析器（`native/legacy-storage.cpp`）读取原版 `com.tsune.pixelrunner` 的 UXP 存储，按“桌面版修改优先、API 档案按密钥+区域去重、不复制任何授权身份字段”的规则安全合并，并保留 `.bak` 损坏自动回滚机制。
 - **个性化与双语**：6 套界面风格 × 8 套配色 + 自定义背景图；[`src/locales/`](../PixelRunner/src/locales) 覆盖 `zh-CN` / `en` 六大命名空间（连同 Photoshop 新建图层名与日志同步切换）；提示音支持内置音效与自定义本地音效文件夹。
 
 ---
 
 ## 三、质量保障与一键发布流水线
 
-- **37 项自动化测试**（见 [`PixelRunner/package.json`](../PixelRunner/package.json#L17)）：覆盖发布兼容、离线授权与签发器、资料包兼容、不规则选区蒙版、比例偏移修正、RunningHub 账号/计费/进度/发现广场、GRS/Gemini/ComfyUI 桥接、Blend Match、Glow、Post FX、Space FX、高低频与观察层、桌面版原生加密/网络/安装器测试等。
+- **37 项自动化测试**（见 [`PixelRunner/package.json`](../PixelRunner/package.json#L17)）：覆盖发布兼容、资料包兼容、不规则选区蒙版、比例偏移修正、RunningHub 账号/计费/进度/发现广场、GRS/Gemini/ComfyUI 桥接、Blend Match、Glow、Post FX、Space FX、高低频与观察层、桌面版原生加密/网络/安装器测试等。
 - **全版本一键构建发布**（[`scripts/release-all.mjs`](../scripts/release-all.mjs)）：统一同步 4 处版本号 → 构建并校验 `dist` → 跑核心回归 → 依次产出 5 份本地产物（标准 UXP 版、Hybrid Network Windows 版、Windows 桌面版及中文别名包、macOS 源码交付包）→ 可选提交推送至 GitHub 并配合 [`.github/workflows/build-macos.yml`](../.github/workflows/build-macos.yml) 云端编译 macOS 双架构包。

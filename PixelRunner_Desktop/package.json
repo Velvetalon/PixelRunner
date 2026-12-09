@@ -16,9 +16,6 @@
     "test:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-installer.ps1",
     "package:win": "npm run build && node scripts/package.mjs"
   },
-  "dependencies": {
-    "tweetnacl": "^1.0.3"
-  },
   "devDependencies": {
     "@zigc/lib": "0.14.1",
     "@zigc/win32-x64": "0.14.1",

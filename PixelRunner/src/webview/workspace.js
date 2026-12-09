@@ -2289,9 +2289,7 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
     const irregularOn = settings.irregularSelectionEnabled === true;
     const featherPx = Number(settings.generativeFillFeather) || 36;
     const autoReturnOn = settings.autoReturnToPhotoshop !== false;
-    const blendUnlocked = !modules.license || typeof modules.license.isFeatureUnlocked !== "function" || modules.license.isFeatureUnlocked("blendMatch");
     const blendOn = Boolean(
-      blendUnlocked &&
       modules.blendMatch &&
       typeof modules.blendMatch.getSettings === "function" &&
       modules.blendMatch.getSettings().autoEnabled
@@ -2324,14 +2322,14 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
         <span>${runtime.escapeHtml(autoReturnOn ? pickLocaleText("自动回贴", "Auto Place") : pickLocaleText("仅进画廊", "Gallery Only"))}</span>
       </button>
       <button
-        class="run-quick-pill ${blendOn ? "is-active" : ""} ${blendUnlocked ? "" : "is-locked"}"
+        class="run-quick-pill ${blendOn ? "is-active" : ""} "
         type="button"
         data-action="quick-toggle-blend-match"
         aria-pressed="${blendOn ? "true" : "false"}"
-        title="${runtime.escapeHtml(blendUnlocked ? pickLocaleText("返图后自动执行像素对齐与校色（与工具箱双向同步）", "Auto Align & Color Match after return (synced with Toolbox)") : pickLocaleText("对齐与校色需要授权，点击查看授权信息", "Align & Color Match requires license"))}"
+        title="${runtime.escapeHtml(pickLocaleText("返图后自动执行像素对齐与校色（与工具箱双向同步）", "Auto Align & Color Match after return (synced with Toolbox)"))}"
       >
         <span class="run-quick-dot" aria-hidden="true"></span>
-        <span>${runtime.escapeHtml(pickLocaleText("对齐校色", "Blend Match"))}${blendUnlocked ? "" : " 🔒"}</span>
+        <span>${runtime.escapeHtml(pickLocaleText("对齐校色", "Blend Match"))}</span>
       </button>
       <button
         class="run-quick-pill ${detailOn ? "is-active" : ""}"
@@ -4702,11 +4700,7 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
       result.sourceDocument.generativeFill &&
       typeof result.sourceDocument.generativeFill === "object"
     );
-    const blendMatchUnlocked = !modules.license ||
-      typeof modules.license.isFeatureUnlocked !== "function" ||
-      modules.license.isFeatureUnlocked("blendMatch");
-    const blendMatchSettings = blendMatchUnlocked &&
-      modules.blendMatch &&
+    const blendMatchSettings = modules.blendMatch &&
       typeof modules.blendMatch.getSettings === "function"
       ? modules.blendMatch.getSettings()
       : null;

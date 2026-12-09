@@ -17,17 +17,13 @@ export async function createLegacyFixture(base){
   const initial={
     rh_api_key:"original-native-test-key",
     rh_ai_apps_v2:'[{"id":"old-app"}]',
-    rh_prompt_templates:'[{"id":"removed-prompt"}]',
-    "pixelrunner.license.installationId.v1":"11111111-2222-4333-8444-555555555555",
-    "pixelrunner.license.activation.v1":"private-test-license"
+    rh_prompt_templates:'[{"id":"removed-prompt"}]'
   };
   const rows=Object.entries(initial).map(([key,text],index)=>[internal(key,index+1),value(text)]).sort(([a],[b])=>Buffer.compare(a,b));const sst=table(rows);await fs.writeFile(path.join(directory,"000001.ldb"),sst);
   const expected={
     rh_api_key:initial.rh_api_key,
     rh_ai_apps_v2:'[{"id":"最新原版应用 🎨"}]',
-    "pixelrunner.promptBundles.v1":JSON.stringify([{id:"long-fragmented-bundle",text:"示例".repeat(22000)}]),
-    "pixelrunner.license.installationId.v1":initial["pixelrunner.license.installationId.v1"],
-    "pixelrunner.license.activation.v1":initial["pixelrunner.license.activation.v1"]
+    "pixelrunner.promptBundles.v1":JSON.stringify([{id:"long-fragmented-bundle",text:"示例".repeat(22000)}])
   };
   const updates=[[1,"rh_ai_apps_v2",expected.rh_ai_apps_v2],[0,"rh_prompt_templates"],[1,"pixelrunner.promptBundles.v1",expected["pixelrunner.promptBundles.v1"]]];
   const batch=Buffer.concat([u64(30),u32(updates.length),...updates.map(([type,key,text])=>Buffer.concat([Buffer.from([type]),str("/"+key),...(type?[str(value(text))]:[])]))]);

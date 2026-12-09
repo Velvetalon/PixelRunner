@@ -52,9 +52,6 @@
     if (modules.ui && typeof modules.ui.refreshDynamicLabels === "function") {
       modules.ui.refreshDynamicLabels();
     }
-    if (modules.license && typeof modules.license.renderStatus === "function") {
-      modules.license.renderStatus();
-    }
     renderSettingsStatus(
       pickText("界面语言已切换为简体中文。", "Interface language switched to English."),
       "success"

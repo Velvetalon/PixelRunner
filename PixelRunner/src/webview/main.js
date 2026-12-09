@@ -36,14 +36,12 @@ function initializePixelRunnerApp() {
   modules.promptHistory.bindActions();
   modules.settings.bindSettingsActions();
   modules.updater?.bindActions();
-  modules.license.bindActions();
   modules.sound.initialize();
 
   modules.settings.initializeSettings()
     .then(() => modules.promptHistory.initialize())
     .then(() => modules.thirdPartyEffects?.initialize())
     .then(() => modules.comfyui?.initialize())
-    .then(() => modules.license.initialize())
     .then(async () => {
       await modules.apps.refreshWorkspaceApps({ quiet: true });
       await modules.quickEntries.initializeQuickEntries();

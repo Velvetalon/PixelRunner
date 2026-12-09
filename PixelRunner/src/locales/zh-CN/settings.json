@@ -34,18 +34,7 @@
     "inviteDismiss": "注册超 7 天 · 收起",
     "inviteExpand": "展开"
   },
-  "license": {
-    "title": "授权与设备",
-    "inactive": "未激活",
-    "deviceCode": "设备代码",
-    "deviceCodeHint": "此代码只代表本次插件安装，不读取硬件序列号或机器指纹。",
-    "copyDeviceCode": "复制设备代码",
-    "activationCode": "激活码",
-    "activationPlaceholder": "粘贴开发者提供的激活码",
-    "activate": "激活",
-    "remove": "移除本机授权",
-    "notActivated": "此设备尚未激活。"
-  },
+
   "bundle": {
     "title": "资料包导入导出",
     "desc": "资料包会打包应用、提示词分类、提示词预设和快捷入口。国内版与国际版应用分区保存，兼容旧版资料包。",

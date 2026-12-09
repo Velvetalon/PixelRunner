@@ -86,7 +86,6 @@ globalThis.document = {
 };
 
 let pluginRuntime = true;
-let blendMatchUnlocked = true;
 let blendMatchSettings = {
   mode: "natural",
   totalStrength: 64,
@@ -183,9 +182,7 @@ globalThis.window = {
     ui: {
       logToWorkspace: (msg, level) => logs.push({ msg, level })
     },
-    license: {
-      isFeatureUnlocked: () => blendMatchUnlocked
-    },
+
     blendMatch: {
       getSettings: () => ({ ...blendMatchSettings })
     },
@@ -395,7 +392,6 @@ assert.notEqual(irregularPlacementPayload.layerName, "创成式填充");
 
 // Matrix: autoEnabled OFF x regular & irregular
 blendMatchSettings.autoEnabled = false;
-blendMatchUnlocked = true;
 assert.equal(workspace.buildAutoPlacementHostRequest(regularResult).method, "photoshop.placeResultFromUrl");
 assert.equal(workspace.buildAutoPlacementHostRequest(irregularResult).method, "photoshop.placeResultFromUrl");
 
@@ -414,10 +410,6 @@ assert.equal(reqIrregularAuto.payload.blendMatch.totalStrength, 64, "other toolb
 assert.equal(reqIrregularAuto.payload.blendMatch.alignmentEnabled, true, "alignmentEnabled preserved");
 assert.equal(reqIrregularAuto.payload.blendMatch.mode, "natural", "mode preserved");
 
-// Matrix: autoEnabled ON + unlicensed -> falls back to placeResultFromUrl
-blendMatchUnlocked = false;
-assert.equal(workspace.buildAutoPlacementHostRequest(irregularResult).method, "photoshop.placeResultFromUrl");
-blendMatchUnlocked = true;
 
 // 8. Fallback non-bundled path in webview/blend-match.js also forces featherRadius = 0 for irregular placement
 await import("../src/webview/blend-match.js");
@@ -445,12 +437,6 @@ const fallbackRegCall = hostCalls.find((c) => c.method === "photoshop.runToolAct
 assert.ok(fallbackRegCall);
 assert.equal(fallbackRegCall.args[0].featherRadius, 72, "fallback path keeps toolbox featherRadius for rectangular placement");
 
-hostCalls.length = 0;
-blendMatchUnlocked = false;
-const unlicensedFusion = await bmModule.applyAutoPlacementFusion({ layerId: 103 }, { taskId: "t-unlic", sourceDocument: resolvedFirst });
-assert.equal(unlicensedFusion, null, "unlicensed user gets no auto color correction even on irregular placement");
-assert.equal(hostCalls.length, 0);
-blendMatchUnlocked = true;
 
 // 9. ComfyUI active bridge card & workspaceMode legacy fallback
 const pickerList = { dataset: {}, innerHTML: "" };

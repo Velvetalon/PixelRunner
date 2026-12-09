@@ -273,11 +273,7 @@ import { applyBlendMatchColorToRgb } from "../shared/blend-match-color.js";
   }
 
   function setAutoEnabled(enabled) {
-    if (enabled && modules.license && typeof modules.license.requireFeature === "function") {
-      if (!modules.license.requireFeature("blendMatch")) {
-        return false;
-      }
-    }
+
     localState.settings = normalizeSettings({
       ...localState.settings,
       autoEnabled: Boolean(enabled)
@@ -291,7 +287,6 @@ import { applyBlendMatchColorToRgb } from "../shared/blend-match-color.js";
   }
 
   function openPanel() {
-    if (modules.license && !modules.license.requireFeature("blendMatch")) return;
     localState.open = true;
     localState.compareSavedSplit = null;
     if (modules.workspace && typeof modules.workspace.setModalOpen === "function") {
@@ -2349,7 +2344,6 @@ import { applyBlendMatchColorToRgb } from "../shared/blend-match-color.js";
   }
 
   async function refreshPreview() {
-    if (modules.license && !modules.license.requireFeature("blendMatch")) return;
     if (localState.previewBusy || !modules.runtime.isPluginRuntime()) return;
     localState.previewBusy = true;
     localState.latestGpuAlignmentSeed = null;
@@ -2460,7 +2454,6 @@ import { applyBlendMatchColorToRgb } from "../shared/blend-match-color.js";
   }
 
   async function runBlendMatch() {
-    if (modules.license && !modules.license.requireFeature("blendMatch")) return;
     if (localState.busy) return;
     if (!modules.runtime.isPluginRuntime()) {
       modules.ui.logToWorkspace("浏览器预览模式下不会执行对齐与校色。", "info");
@@ -2500,7 +2493,6 @@ import { applyBlendMatchColorToRgb } from "../shared/blend-match-color.js";
   }
 
   async function applyAutoPlacementFusion(placementResponse, resultContext = {}) {
-    if (modules.license && !modules.license.isFeatureUnlocked("blendMatch")) return null;
     const isIrregularPlacement = Boolean(
       resultContext &&
       resultContext.sourceDocument &&

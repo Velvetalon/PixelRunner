@@ -163,12 +163,7 @@
     "resultText": "结果文本",
     "resultHint": "这里显示 RunningHub 返回的 `.txt` 内容。确认没问题后，再手动选择“替换当前”或“追加到当前”。"
   },
-  "licenseModal": {
-    "kicker": "授权",
-    "title": "该功能需要授权",
-    "hint": "请前往授权与设备，复制设备代码后联系开发者激活。",
-    "openSettings": "前往授权与设备"
-  },
+
   "effectLibrary": {
     "kicker": "第三方 API · 图形化效果",
     "title": "效果预设库",

@@ -957,9 +957,7 @@
     const GLOW_PREVIEW_MAX_DIMENSION = 3000;
 
     const captureGlowCpuSource = async (maxDimension = GLOW_PREVIEW_MAX_DIMENSION) => {
-      if (modules.license && !modules.license.requireFeature("glow")) {
-        throw new Error("实时辉光需要授权");
-      }
+
       const captured = await runtime.callHost("photoshop.captureLicensedGlowPreview", [{
         maxDimension,
         ignoreSelection: true,
@@ -1049,9 +1047,7 @@
     };
 
     const callGlowCpuPreviewAction = async (action) => {
-      if (modules.license && !modules.license.requireFeature("glow")) {
-        throw new Error("实时辉光需要授权");
-      }
+
       const state = readGlowState();
       const jobId = ++glowPreviewJobId;
       if (action === "glowPreviewStart" || !glowCpuSourceAsset) {
@@ -1116,9 +1112,7 @@
     };
 
     const commitGlowCpuResult = async () => {
-      if (modules.license && !modules.license.requireFeature("glow")) {
-        throw new Error("实时辉光需要授权");
-      }
+
       const state = readGlowState();
       const layerName = `Glow ${state.strength}%`;
       const commitStrength = state.style === "none" ? 0 : state.strength;
@@ -1310,7 +1304,6 @@
     };
 
     const openGlowModal = async () => {
-      if (modules.license && !modules.license.requireFeature("glow")) return;
       glowPreviewOpen = true;
       glowLastPreviewSignature = "";
       glowLastPreviewQuality = "";

@@ -553,7 +553,6 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
 
   async function capturePreview() {
     if (!modules.runtime.isPluginRuntime()) throw new Error("浏览器预览模式下不可捕获 Photoshop 图像");
-    if (modules.license && !modules.license.requireFeature("postFx")) throw new Error("镜头与后期需要授权");
     const captured = await modules.runtime.callHost("photoshop.captureLicensedPostFxPreview", [{
       maxDimension: PREVIEW_CAPTURE_MAX_DIMENSION,
       ignoreSelection: true,
@@ -720,7 +719,6 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
       setStatus("浏览器预览模式下不会写回 Photoshop。", "warn");
       return;
     }
-    if (modules.license && !modules.license.requireFeature("postFx")) return;
     const applyButton = getById("btnPostFxApply");
     if (applyButton) applyButton.disabled = true;
     setBadge("正在应用", "pending");
@@ -837,7 +835,6 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
   }
 
   async function openModal() {
-    if (modules.license && !modules.license.requireFeature("postFx")) return;
     state.open = true;
     modules.workspace.setModalOpen("postFxModal", true);
     syncControls();

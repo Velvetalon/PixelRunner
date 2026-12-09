@@ -34,18 +34,7 @@
     "inviteDismiss": "Over 7 Days · Fold",
     "inviteExpand": "Expand"
   },
-  "license": {
-    "title": "License & Device",
-    "inactive": "Inactive",
-    "deviceCode": "Device Code",
-    "deviceCodeHint": "Identifies this plugin install only; never reads hardware serials.",
-    "copyDeviceCode": "Copy Device Code",
-    "activationCode": "Activation Code",
-    "activationPlaceholder": "Paste activation code here",
-    "activate": "Activate",
-    "remove": "Remove License",
-    "notActivated": "This device is not activated."
-  },
+
   "bundle": {
     "title": "Resource Packs",
     "desc": "Packages apps, prompt categories, presets, and Quick Actions. CN and Global apps stay cleanly separated.",

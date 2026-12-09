@@ -1622,9 +1622,7 @@
   }
 
   async function captureSource() {
-    if (modules.license && !modules.license.requireFeature("spaceFx")) {
-      throw new Error("空间特效需要授权");
-    }
+
     if (!modules.runtime.isPluginRuntime()) {
       throw new Error("浏览器预览模式下不可捕获 Photoshop 图像");
     }
@@ -1693,7 +1691,6 @@
   }
 
   async function openSpaceFxModal() {
-    if (modules.license && !modules.license.requireFeature("spaceFx")) return;
     state.open = true;
     setCompareOriginal(false);
     modules.workspace.setModalOpen("spaceFxModal", true);
@@ -1730,9 +1727,7 @@
   }
 
   async function placeDataUrl(dataUrl, layerName, opacity = 100, blendMode = "normal", captured = state.captured) {
-    if (modules.license && !modules.license.requireFeature("spaceFx")) {
-      throw new Error("空间特效需要授权");
-    }
+
     if (!captured) throw new Error("缺少捕获图像信息");
     const bounds = getFullDocumentBounds(captured, state.lastRender && state.lastRender.width, state.lastRender && state.lastRender.height);
     return modules.runtime.callHost("photoshop.placeLicensedSpaceFxResult", [{
@@ -1751,7 +1746,6 @@
   }
 
   async function applySpaceFx() {
-    if (modules.license && !modules.license.requireFeature("spaceFx")) return;
     const applyButton = getById("btnSpaceFxApply");
     if (!state.captured || !state.sourceImage) {
       setStatus("请先捕获图像并生成预览。", "warn");
@@ -1822,7 +1816,6 @@
   }
 
   async function applyDisplacementMap() {
-    if (modules.license && !modules.license.requireFeature("spaceFx")) return;
     const mapButton = getById("btnSpaceFxMap");
     if (!state.captured || !state.sourceImage) {
       setStatus("请先捕获图像并生成预览。", "warn");

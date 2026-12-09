@@ -1,7 +1,6 @@
 import "./webview/i18n.js";
 import "./webview/runtime.js";
 import "./webview/state.js";
-import "./webview/license.js";
 import "./webview/ui.js";
 import "./webview/image-splitter.js";
 import "./webview/sound.js";

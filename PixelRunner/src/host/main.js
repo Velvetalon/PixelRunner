@@ -88,8 +88,7 @@ import {
   placeResultIntoPhotoshop,
   runPhotoshopToolAction
 } from "./photoshop-bridge.js";
-import { createHostLicenseEnforcer } from "./license-enforcement.js";
-import { createHostLicenseStorage } from "./license-storage.js";
+import { createHostStorage } from "./host-storage.js";
 import {
   BRIDGE_TRANSFER_INLINE_LIMIT_CHARS,
   appendUploadTransferChunk,
@@ -312,25 +311,18 @@ function getPhotoshopVersionInfo() {
   }
 }
 
-const hostLicenseStorage = createHostLicenseStorage(() => {
+const hostStorage = createHostStorage(() => {
   if (typeof localStorage === "undefined") return null;
   return localStorage;
 });
 
 function readHostStorage(key) {
-  return hostLicenseStorage.getItem(key);
+  return hostStorage.getItem(key);
 }
 
 function writeHostStorage(key, value) {
-  return hostLicenseStorage.setItem(key, value);
+  return hostStorage.setItem(key, value);
 }
-
-const hostLicenseEnforcer = createHostLicenseEnforcer({
-  storage: {
-    getItem: readHostStorage,
-    setItem: writeHostStorage
-  }
-});
 
 function postBridgeResponse(target, response) {
   if (!target) return;
@@ -349,9 +341,7 @@ async function handleBridgeRequest(message, responseTarget) {
 
   const requestStartedAt = Date.now();
   try {
-    // Check again in the Host before any protected capture, analysis, export,
-    // model startup, or Photoshop write. WebView button state is not trusted.
-    hostLicenseEnforcer.assertBridgeRequest(message);
+
     console.log("[PixelRunner/Host] bridge request", message.method, message.id || "");
     let result = null;
 

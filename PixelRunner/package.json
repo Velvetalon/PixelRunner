@@ -14,7 +14,7 @@
   },
   "type": "module",
   "scripts": {
-    "test": "npm run test:release-compat && npm run test:release-package && npm run test:theme && npm run test:i18n && npm run test:license && npm run test:license-storage && npm run test:license-issuer && npm run test:private-license-issuer && npm run test:bundle-compat && npm run test:file-transfer && npm run test:local-image && npm run test:image-splitter && npm run test:sound && npm run test:prompt-history-favorite && npm run test:prompt-bundle-persistence && npm run test:runninghub-account && npm run test:runninghub-charge && npm run test:runninghub-progress && npm run test:runninghub-discovery && npm run test:task-card-status && npm run test:selection-mask && npm run test:quick-entry-third-party && npm run test:third-party-effects && npm run test:v31-demo && npm run test:comfyui && npm run test:ratio-correction && npm run test:grs && npm run test:gemini && npm run test:blend-match && npm run test:pixel-capture && npm run test:glow && npm run test:post-fx && npm run test:space-fx && npm run test:frequency-separation && npm run test:saturation-observer && npm run test:layer-helpers && npm run test:workspace-persistence",
+    "test": "npm run test:release-compat && npm run test:release-package && npm run test:theme && npm run test:i18n && npm run test:host-storage && npm run test:bundle-compat && npm run test:file-transfer && npm run test:local-image && npm run test:image-splitter && npm run test:sound && npm run test:prompt-history-favorite && npm run test:prompt-bundle-persistence && npm run test:runninghub-account && npm run test:runninghub-charge && npm run test:runninghub-progress && npm run test:runninghub-discovery && npm run test:task-card-status && npm run test:selection-mask && npm run test:quick-entry-third-party && npm run test:third-party-effects && npm run test:v31-demo && npm run test:comfyui && npm run test:ratio-correction && npm run test:grs && npm run test:gemini && npm run test:blend-match && npm run test:pixel-capture && npm run test:glow && npm run test:post-fx && npm run test:space-fx && npm run test:frequency-separation && npm run test:saturation-observer && npm run test:layer-helpers && npm run test:workspace-persistence",
     "test:v31-demo": "node ./scripts/test-v31-demo.mjs",
     "test:frequency-separation": "node ./scripts/test-frequency-separation.mjs",
     "test:saturation-observer": "node ./scripts/test-saturation-observer.mjs",
@@ -26,10 +26,7 @@
     "test:release-compat": "node ./scripts/test-release-compat.mjs",
     "test:release-package": "node ./scripts/test-release-package.mjs",
     "test:theme": "node ./scripts/test-theme-presets.mjs",
-    "test:license": "node ./scripts/test-license.mjs",
-    "test:license-storage": "node ./scripts/test-license-storage.mjs",
-    "test:license-issuer": "node ./scripts/test-license-issuer.mjs",
-    "test:private-license-issuer": "node ./scripts/test-private-license-issuer.mjs",
+    "test:host-storage": "node ./scripts/test-host-storage.mjs",
     "test:bundle-compat": "node ./scripts/test-bundle-compat.mjs",
     "test:file-transfer": "node ./scripts/test-file-transfer.mjs",
     "test:local-image": "node ./scripts/test-local-image.mjs",
@@ -55,8 +52,7 @@
     "build": "node ./scripts/build.mjs",
     "build:watch": "node ./scripts/build.mjs --watch",
     "build:release": "node ./scripts/build.mjs --release",
-    "build:license-issuer": "node ./scripts/build-license-issuer.mjs",
-    "build:personal-license-issuer": "node ./scripts/build-private-license-issuer.mjs",
+
     "check:dist": "node ./scripts/check-dist-sync.mjs",
     "check:dist:release": "node ./scripts/check-dist-sync.mjs --release",
     "package:test": "npm test && npm run check:dist && node ./scripts/package-test.mjs",
@@ -66,8 +62,5 @@
   "devDependencies": {
     "esbuild": "^0.25.3",
     "javascript-obfuscator": "^5.4.7"
-  },
-  "dependencies": {
-    "tweetnacl": "^1.0.3"
   }
 }

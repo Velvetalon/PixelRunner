@@ -163,12 +163,7 @@
     "resultText": "Polished Prompt",
     "resultHint": "Review the generated prompt, then choose Replace or Append."
   },
-  "licenseModal": {
-    "kicker": "License",
-    "title": "License Required",
-    "hint": "Open License & Device in Settings to copy your Device Code and activate.",
-    "openSettings": "Go to License & Device"
-  },
+
   "effectLibrary": {
     "kicker": "Third-Party API · Visual Effects",
     "title": "Effect Presets",

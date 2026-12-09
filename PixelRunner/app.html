@@ -156,11 +156,10 @@
               <div class="tool-glow-header-line">
                 <h3 class="card-title" data-i18n="tools.cards.glow.title">实时辉光</h3>
                 <span id="glowStrengthValue" class="status-chip" data-i18n="tools.cards.glow.defaultBadge">自然 47%</span>
-                <span class="status-chip license-tool-status" data-license-status-for="glow" data-i18n="common.status.locked">已锁定</span>
               </div>
               <p class="subtle-note" data-i18n="tools.cards.glow.desc">点击打开独立预览面板，实时调节高光辉光，再确认生成最终结果层。</p>
             </div>
-            <button id="btnOpenGlowPanel" class="primary-btn glow-open-btn" type="button" data-license-feature="glow" data-i18n="tools.cards.glow.open">打开实时辉光</button>
+            <button id="btnOpenGlowPanel" class="primary-btn glow-open-btn" type="button" data-i18n="tools.cards.glow.open">打开实时辉光</button>
           </div>
           <div id="glowQuickHint" class="summary-strip" data-i18n="tools.cards.glow.hint">默认参数已切换为当前这组更自然的高光辉光手感。</div>
         </section>
@@ -174,11 +173,10 @@
               <div class="tool-space-fx-header-line">
                 <h3 class="card-title" data-i18n="tools.cards.spaceFx.title">空间特效</h3>
                 <span id="spaceFxPresetBadge" class="status-chip" data-i18n="tools.cards.spaceFx.defaultBadge">热浪</span>
-                <span class="status-chip license-tool-status" data-license-status-for="spaceFx" data-i18n="common.status.locked">已锁定</span>
               </div>
               <p class="subtle-note" data-i18n="tools.cards.spaceFx.desc">生成热浪、气流、刀光等本地空间扭曲效果，实时预览后输出可编辑结果层。</p>
             </div>
-            <button id="btnOpenSpaceFxPanel" class="primary-btn space-fx-open-btn" type="button" data-license-feature="spaceFx" data-i18n="tools.cards.spaceFx.open">打开空间特效</button>
+            <button id="btnOpenSpaceFxPanel" class="primary-btn space-fx-open-btn" type="button" data-i18n="tools.cards.spaceFx.open">打开空间特效</button>
           </div>
           <div id="spaceFxQuickHint" class="summary-strip" data-i18n="tools.cards.spaceFx.hint">点击预览图放置特效中心，滚轮可放大预览，拖动可查看局部。</div>
         </section>
@@ -192,11 +190,10 @@
               <div class="tool-post-fx-header-line">
                 <h3 class="card-title" data-i18n="tools.cards.postFx.title">镜头与后期</h3>
                 <span id="postFxPresetBadge" class="status-chip" data-i18n="tools.cards.postFx.defaultBadge">自然胶片</span>
-                <span class="status-chip license-tool-status" data-license-status-for="postFx" data-i18n="common.status.locked">已锁定</span>
               </div>
               <p class="subtle-note" data-i18n="tools.cards.postFx.desc">对整张盖印图层施加统一成像与风格化后期：CRT、像素化、风切拖影、破碎与胶片收尾。</p>
             </div>
-            <button id="btnOpenPostFxPanel" class="primary-btn post-fx-open-btn" type="button" data-license-feature="postFx" data-i18n="tools.cards.postFx.open">打开镜头与后期</button>
+            <button id="btnOpenPostFxPanel" class="primary-btn post-fx-open-btn" type="button" data-i18n="tools.cards.postFx.open">打开镜头与后期</button>
           </div>
           <div id="postFxQuickHint" class="summary-strip" data-i18n="tools.cards.postFx.hint">最长边 4000px 预览，应用时重新读取原始尺寸，不改写现有图层。</div>
         </section>
@@ -210,11 +207,10 @@
               <div class="tool-blend-match-header-line">
                 <h3 class="card-title" data-i18n="tools.cards.blendMatch.title">对齐与校色</h3>
                 <span id="blendMatchModeBadge" class="status-chip" data-i18n="tools.cards.blendMatch.defaultBadge">自动</span>
-                <span class="status-chip license-tool-status" data-license-status-for="blendMatch" data-i18n="common.status.locked">已锁定</span>
               </div>
               <p class="subtle-note" data-i18n="tools.cards.blendMatch.desc">隐藏当前返图图层后采样原图参考，生成更匹配明度、色彩和边缘过渡的融合结果层。</p>
             </div>
-            <button id="btnOpenBlendMatchPanel" class="primary-btn blend-match-open-btn" type="button" data-license-feature="blendMatch" data-i18n="tools.cards.blendMatch.open">打开对齐与校色</button>
+            <button id="btnOpenBlendMatchPanel" class="primary-btn blend-match-open-btn" type="button" data-i18n="tools.cards.blendMatch.open">打开对齐与校色</button>
           </div>
           <div id="blendMatchQuickHint" class="summary-strip" data-i18n="tools.cards.blendMatch.hint">强度 100% / 自动对齐与校色</div>
           <label class="freq-sep-check-field blend-match-auto-field">
@@ -476,41 +472,6 @@
             </div>
           </section>
 
-          <details id="licenseSettingsDetails" class="surface-card settings-collapsible license-settings-card">
-            <summary class="settings-collapse-summary">
-              <span class="settings-collapse-title" data-i18n="settings.license.title">授权与设备</span>
-              <span id="licenseStatusBadge" class="status-chip license-status-badge" data-status="info" data-i18n="settings.license.inactive">未激活</span>
-              <span class="settings-collapse-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.25 6.25L8 10l3.75-3.75"/></svg></span>
-            </summary>
-            <div class="form-stack collapsible-body">
-              <label class="field">
-                <span class="field-label" data-i18n="settings.license.deviceCode">设备代码</span>
-                <input id="licenseDeviceCode" class="field-input license-device-code" type="text" readonly aria-label="设备代码" data-i18n-aria-label="settings.license.deviceCode" />
-                <span class="field-hint settings-field-hint" data-i18n="settings.license.deviceCodeHint">此代码只代表本次插件安装，不读取硬件序列号或机器指纹。</span>
-              </label>
-              <div class="action-row license-device-actions">
-                <button id="btnCopyLicenseDeviceCode" class="secondary-btn" type="button" data-i18n="settings.license.copyDeviceCode">复制设备代码</button>
-              </div>
-              <label class="field">
-                <span class="field-label" data-i18n="settings.license.activationCode">激活码</span>
-                <textarea id="licenseActivationCode" class="field-input license-activation-input" rows="3" autocomplete="off" spellcheck="false" placeholder="粘贴开发者提供的激活码" data-i18n-placeholder="settings.license.activationPlaceholder"></textarea>
-              </label>
-              <div class="action-row license-action-row">
-                <button id="btnActivateLicense" class="primary-btn" type="button" data-i18n="settings.license.activate">激活</button>
-                <button id="btnRemoveLicense" class="secondary-btn license-remove-btn" type="button" data-i18n="settings.license.remove">移除本机授权</button>
-              </div>
-              <div id="licenseActiveDetails" class="license-active-details" hidden>
-                <div id="licenseActiveDetailsText"></div>
-              </div>
-              <div id="licenseStatusSummary" class="summary-strip" role="status" aria-live="polite" data-i18n="settings.license.notActivated">此设备尚未激活。</div>
-              <div class="license-contact-note">
-                <span>联系插件开发者小T激活</span>
-                <span>QQ：1048855084</span>
-                <span>激活价格：29.9 元</span>
-                <span>激活后可使用：实时辉光、镜头与后期、空间特效、对齐与校色</span>
-              </div>
-            </div>
-          </details>
 
           <details id="bundleTransferDetails" class="surface-card settings-collapsible bundle-transfer-card">
             <summary class="settings-collapse-summary">
@@ -930,22 +891,6 @@
     </main>
   </div>
 
-  <div id="licenseFeatureModal" class="overlay-modal" aria-hidden="true">
-    <div id="licenseFeatureBackdrop" class="overlay-backdrop"></div>
-    <section class="overlay-card license-feature-modal-card" aria-labelledby="licenseFeatureTitle">
-      <div class="card-head">
-        <div>
-          <p class="card-kicker" data-i18n="workspace.licenseModal.kicker">授权</p>
-          <h3 id="licenseFeatureTitle" class="card-title" data-i18n="workspace.licenseModal.title">该功能需要授权</h3>
-        </div>
-        <button id="licenseFeatureModalClose" class="mini-btn" type="button" data-i18n="common.actions.close">关闭</button>
-      </div>
-      <p id="licenseFeatureHint" class="subtle-note" data-i18n="workspace.licenseModal.hint">请前往授权与设备，复制设备代码后联系开发者激活。</p>
-      <div class="action-row">
-        <button id="btnOpenLicenseSettings" class="primary-btn" type="button" data-i18n="workspace.licenseModal.openSettings">前往授权与设备</button>
-      </div>
-    </section>
-  </div>
 
   <div id="appPickerModal" class="overlay-modal">
     <div id="appPickerBackdrop" class="overlay-backdrop"></div>

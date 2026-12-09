@@ -1,12 +1,4 @@
 import {validateRunningHubApiKey} from "../shared/runninghub-key.js";
-import {
-  ACTIVATION_STORAGE_KEY,
-  INSTALLATION_ID_STORAGE_KEY,
-  deriveDeviceCode,
-  isValidInstallationId,
-  verifyActivationCode
-} from "../../../PixelRunner/src/shared/license-core.js";
-import {LICENSE_PUBLIC_KEYS} from "../../../PixelRunner/src/shared/license-public-keys.js";
 
 const keys=["rh_api_key","rh_settings","rh_ai_apps_v2","rh_ai_apps","rh_ai_apps_v1","ai_apps","runninghub_ai_apps","rh_prompt_templates",...[
   "runninghub.apiProfiles.v1","promptTemplateCategories.v1","promptHistory.v1","promptBundles.v1","activePromptBundle.v1","current_app_id","appFormValues.v1","workspaceMode","quickEntries.v1","workspace.initialized.v1","workspace.backup.v1","builtinBundle.v1","sound_enabled","sound_volume","sound_muted","theme.v1","locale.v1","blendMatch.settings.v1","thirdParty.settings.v1","thirdParty.grs.apiKey","thirdParty.gemini.apiKeys.v1","thirdParty.lastSelection.v1"
@@ -19,7 +11,7 @@ const credentialKeys=[
   "pixelrunner.thirdParty.grs.apiKey",
   "pixelrunner.thirdParty.gemini.apiKeys.v1"
 ];
-const migrationKeys=[...keys,INSTALLATION_ID_STORAGE_KEY,ACTIVATION_STORAGE_KEY];
+const migrationKeys=[...keys];
 const originalMarker="pixelrunner.desktop.importedOriginal.v1";
 const ORIGINAL_IMPORT_VERSION=2;
 let active=null;
@@ -45,33 +37,7 @@ function mergeValue(current,incoming){
   return current;
 }
 function usableKey(value){try{return !!validateRunningHubApiKey(value);}catch{return false;}}
-function verifyStoredLicense(entries,keyring=LICENSE_PUBLIC_KEYS){
-  const installationId=String(entries?.[INSTALLATION_ID_STORAGE_KEY]||"").trim();
-  const activationCode=String(entries?.[ACTIVATION_STORAGE_KEY]||"").trim();
-  if(!isValidInstallationId(installationId)||!activationCode)return {active:false,installationId,activationCode};
-  try{
-    const verification=verifyActivationCode(activationCode,{deviceCode:deriveDeviceCode(installationId),keyring});
-    return {active:Boolean(verification&&verification.active),installationId,activationCode:verification?.license?.activationCode||activationCode};
-  }catch{
-    return {active:false,installationId,activationCode};
-  }
-}
-function mergeLicenseEntries(result,current,original,keyring=LICENSE_PUBLIC_KEYS){
-  const currentState=verifyStoredLicense(current,keyring);
-  if(currentState.active)return;
-  const originalState=verifyStoredLicense(original,keyring);
-  if(originalState.active){
-    result[INSTALLATION_ID_STORAGE_KEY]=originalState.installationId;
-    result[ACTIVATION_STORAGE_KEY]=originalState.activationCode;
-    return;
-  }
-  const currentInstall=String(current?.[INSTALLATION_ID_STORAGE_KEY]||"").trim();
-  const originalInstall=String(original?.[INSTALLATION_ID_STORAGE_KEY]||"").trim();
-  if(!isValidInstallationId(currentInstall)&&isValidInstallationId(originalInstall)){
-    result[INSTALLATION_ID_STORAGE_KEY]=originalInstall;
-  }
-}
-function mergeKeyList(current,original,targetKeys,{keyring=LICENSE_PUBLIC_KEYS}={}){
+function mergeKeyList(current,original,targetKeys){
   const result={...current};
   for(const key of targetKeys){
     if(original[key]==null)continue;
@@ -149,16 +115,15 @@ function mergeKeyList(current,original,targetKeys,{keyring=LICENSE_PUBLIC_KEYS}=
       }
     }
   }
-  mergeLicenseEntries(result,current,original,keyring);
   return result;
 }
-export function mergeOriginalEntries(current,original,options){
-  return mergeKeyList(current,original,keys,options);
+export function mergeOriginalEntries(current,original){
+  return mergeKeyList(current,original,keys);
 }
-export function mergeOriginalCredentials(current,original,options){
-  return mergeKeyList(current,original,credentialKeys,options);
+export function mergeOriginalCredentials(current,original){
+  return mergeKeyList(current,original,credentialKeys);
 }
-export function createDesktopStorage(addon,{legacy,photoshopMajor=0,keyring=LICENSE_PUBLIC_KEYS}={}){
+export function createDesktopStorage(addon,{legacy,photoshopMajor=0}={}){
   let entries=snapshot(addon),migrationWarning="";const imported={};const candidates=new Set(migrationKeys);
   if(legacy){
     if(typeof legacy.key==="function")for(let index=0;index<Number(legacy.length||0);index++){const key=legacy.key(index);if(key)candidates.add(key);}
@@ -173,8 +138,8 @@ export function createDesktopStorage(addon,{legacy,photoshopMajor=0,keyring=LICE
     catch{migrationWarning="原版插件资料暂未导入，桌面版已有资料仍可使用。请保存原版设置并重新启动 Photoshop 后重试。";}
     if(original?.found){
       const merged=markerVersion>=1
-        ?mergeOriginalCredentials(entries,original.entries,{keyring})
-        :mergeOriginalEntries(entries,original.entries,{keyring});
+        ?mergeOriginalCredentials(entries,original.entries)
+        :mergeOriginalEntries(entries,original.entries);
       merged[originalMarker]=JSON.stringify({version:ORIGINAL_IMPORT_VERSION,source:original.source,importedAt:new Date().toISOString()});
       commit(addon,merged);entries=snapshot(addon);
     }

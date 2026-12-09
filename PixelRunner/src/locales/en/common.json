@@ -40,8 +40,6 @@
     "loading": "Loading...",
     "waiting": "Waiting",
     "ready": "Ready",
-    "locked": "Locked",
-    "unlocked": "Active",
     "freeTool": "Free",
     "on": "On",
     "off": "Off",

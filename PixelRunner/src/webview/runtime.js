@@ -1,4 +1,4 @@
-import { assertHostStorageWriteAcknowledged } from "../shared/license-storage-contract.js";
+import { assertHostStorageWriteAcknowledged } from "../shared/storage-contract.js";
 
 (function initRuntimeModule(global) {
   const modules = (global.PixelRunnerModules = global.PixelRunnerModules || {});
