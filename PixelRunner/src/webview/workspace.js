@@ -2361,15 +2361,9 @@ import { stageBlobForPlacement } from "./placement-transfer.js";
         irregularOn && !blendOn
           ? `<div class="workspace-seam-hint" role="note">
               <span>${runtime.escapeHtml(
-                blendUnlocked
-                  ? pickLocaleText("不规则选区改光影/色调未开「对齐校色」，边缘易出接缝。", "Irregular selection without Blend Match may show lighting seams.")
-                  : pickLocaleText("不规则选区改光影易出接缝，建议在 ··· 调大羽化（96–180px）或整图运行。", "Irregular lighting edits may show seams; try wider feather (96–180px) in ···.")
+                pickLocaleText("不规则选区改光影/色调未开「对齐校色」，边缘易出接缝。", "Irregular selection without Blend Match may show lighting seams.")
               )}</span>
-              ${
-                blendUnlocked
-                  ? `<button class="mini-btn workspace-seam-hint-btn" type="button" data-action="quick-toggle-blend-match">${runtime.escapeHtml(pickLocaleText("开启对齐校色", "Enable Blend"))}</button>`
-                  : ""
-              }
+              <button class="mini-btn workspace-seam-hint-btn" type="button" data-action="quick-toggle-blend-match">${runtime.escapeHtml(pickLocaleText("开启对齐校色", "Enable Blend"))}</button>
             </div>`
           : ""
       }
