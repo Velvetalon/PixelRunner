@@ -8,13 +8,15 @@ import { pickLocaleText } from "../shared/i18n.js";
     items: [],
     selectedId: "",
     modalOpen: false,
+    viewMode: "single",
     compareSplit: 50,
     compareSplitEnabled: true,
     holdOriginal: false,
     zoom: 1,
     panX: 0,
     panY: 0,
-    placingId: ""
+    placingId: "",
+    clearConfirmPending: false
   };
 
   let draggingSplit = false;
@@ -23,6 +25,7 @@ import { pickLocaleText } from "../shared/i18n.js";
   let panStartY = 0;
   let panOriginX = 0;
   let panOriginY = 0;
+  let clearConfirmTimer = 0;
   let actionsBound = false;
 
   function pickText(zh, en, params) {
@@ -245,16 +248,25 @@ import { pickLocaleText } from "../shared/i18n.js";
   }
 
   function clearAll() {
+    if (clearConfirmTimer && typeof window !== "undefined") {
+      window.clearTimeout(clearConfirmTimer);
+    }
+    clearConfirmTimer = 0;
+    galleryState.clearConfirmPending = false;
     galleryState.items = [];
     galleryState.selectedId = "";
     resetTransform();
+    renderStrip();
     if (galleryState.modalOpen) {
       closeModal();
     }
   }
 
-  function openModal(itemId = "") {
+  function openModal(itemId = "", options = {}) {
     if (!galleryState.items.length) return;
+    if (options && options.viewMode) {
+      galleryState.viewMode = options.viewMode === "grid" ? "grid" : "single";
+    }
     if (itemId && galleryState.items.some((item) => item.id === itemId)) {
       galleryState.selectedId = itemId;
     } else if (!getSelectedItem()) {

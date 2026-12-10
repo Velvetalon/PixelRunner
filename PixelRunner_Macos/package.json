@@ -17,9 +17,6 @@
     "package:mac": "npm run build && node scripts/package.mjs",
     "package:source": "node scripts/package-source.mjs"
   },
-  "dependencies": {
-    "tweetnacl": "^1.0.3"
-  },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "yazl": "^3.3.1"

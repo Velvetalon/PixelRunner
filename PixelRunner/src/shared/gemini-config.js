@@ -495,7 +495,7 @@ function normalizeChannelApiUrl(sourceApiUrl, channelId) {
 function normalizeChannelSettings(value, channelId) {
   const source = value && typeof value === "object" ? value : {};
   const fallback = createDefaultChannelSettings(channelId);
-  const shouldUpgradeCatalog = Number(source.modelCatalogVersion || 0) < GEMINI_MODEL_CATALOG_VERSION;
+  const shouldUpgradeCatalog = channelId !== "custom" && Number(source.modelCatalogVersion || 0) < GEMINI_MODEL_CATALOG_VERSION;
   const storedModel = normalizeGeminiModelId(source.selectedModel);
   const unsupportedChannelModel = channelId !== "momo" && channelId !== "custom" && isMomoMidjourneyModel(storedModel);
   const requestedModel = unsupportedChannelModel || shouldUpgradeCatalog && LEGACY_IMAGE_MODEL_IDS.includes(storedModel) && !fallback.imageModels.includes(storedModel)

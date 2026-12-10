@@ -391,6 +391,22 @@ assert.equal(customNewApiSettings.channelId, "custom");
 assert.equal(customNewApiSettings.apiUrl, "https://newapi.example.com/proxy");
 assert.equal(customNewApiSettings.selectedModel, "gemini-image-model");
 assert.deepEqual(customNewApiSettings.chatModels, []);
+const customLegacyNamedModels = normalizeGeminiSettings({
+  channelId: "custom",
+  channels: {
+    custom: {
+      apiUrl: "http://127.0.0.1:8000",
+      apiKey: "custom-key",
+      apiFormat: "gemini",
+      selectedModel: "gemini-2.5-flash-image",
+      chatModel: "gemini-2.5-flash",
+      imageModels: ["gemini-2.5-flash-image", "gemini-3-pro-image"],
+      chatModels: ["gemini-2.5-flash"]
+    }
+  }
+});
+assert.equal(customLegacyNamedModels.selectedModel, "gemini-2.5-flash-image");
+assert.equal(customLegacyNamedModels.chatModel, "gemini-2.5-flash");
 assert.equal(normalizeGeminiSettings({ channelId: "custom", apiUrl: "file:///etc/passwd" }).apiUrl, "");
 
 const customImageRequest = buildGeminiGenerateRequest({
